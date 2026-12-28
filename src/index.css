@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  /* Original Nawal Flowers palette + WCAG-accessible shades derived strictly from it */
+  --color-nawal-white: #ffffff;
+  --color-nawal-surface: #f4f2f0;
+  --color-nawal-footer: #eeeeee;
+  --color-nawal-border: #ddd7d2;
+  --color-nawal-taupe: #a4978f;
+  --color-nawal-taupe-mid: #9e8677;
+  --color-nawal-taupe-dark: #5a4a40;
+  --color-nawal-taupe-ink: #4a3d34;
+  --color-nawal-body: #838584;
+  --color-nawal-body-ink: #595b5a;
+  --color-nawal-accent: #eb8a7c;
+
+  /* Editorial serif + clean geometric sans matching reference typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-classic: "Lora", Georgia, "Times New Roman", serif;
+  --font-proflowers: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-clairamor: "Forum", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Reference luxury editorial easing */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.option-ftd h1,
+.option-ftd h2,
+.option-ftd h3,
+.option-ftd h4,
+.font-classic {
+  font-family: var(--font-classic);
+}
+
+.option-proflowers h1,
+.option-proflowers h2,
+.font-proflowers {
+  font-family: var(--font-proflowers);
+  font-optical-sizing: auto;
+}
+
+.option-clairamor h1,
+.option-clairamor h2,
+.option-clairamor h3,
+.font-clairamor {
+  font-family: var(--font-clairamor);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+    font-family: var(--font-sans);
+    background-color: var(--color-nawal-white);
+    color: var(--color-nawal-body-ink);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth editorial scroll reveal choreography (compositor-only) */
+.reveal-base {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition-property: opacity, transform;
+  transition-duration: 0.78s;
+  transition-timing-function: var(--ease-editorial);
+}
+
+.reveal-up {
+  transform: translate3d(0, 20px, 0);
+}
+
+.reveal-fade {
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-scale {
+  transform: scale(0.985) translate3d(0, 12px, 0);
+}
+
+.reveal-base.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Smooth cross-fade when switching between Design Options 1 / 2 / 3 */
+@keyframes nawal-option-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-option-enter {
+  animation: nawal-option-enter 0.46s var(--ease-editorial) both;
+}
+
+/* GPU-composited sliding hairline underline for navigation links */
+.nawal-nav-link {
+  position: relative;
+}
+
+.nawal-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s var(--ease-editorial);
+  opacity: 0.75;
+}
+
+.nawal-nav-link:hover::after,
+.nawal-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hero slow Ken Burns & text transition */
+@keyframes nawal-ken-burns {
+  0% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-ken-burns {
+  animation: nawal-ken-burns 8s var(--ease-editorial) forwards;
+}
+
+@keyframes nawal-hero-copy {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-copy {
+  animation: nawal-hero-copy 0.75s var(--ease-editorial) both;
+}
+
+@keyframes nawal-quote-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-quote-in {
+  animation: nawal-quote-in 0.55s var(--ease-editorial) both;
+}
+
+/* Overlays & Drawers */
+@keyframes nawal-backdrop-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-in {
+  animation: nawal-backdrop-in 0.28s var(--ease-settle) both;
+}
+
+@keyframes nawal-modal-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-modal-in {
+  animation: nawal-modal-in 0.36s var(--ease-editorial) both;
+}
+
+@keyframes nawal-drawer-right {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-drawer-right {
+  animation: nawal-drawer-right 0.42s var(--ease-editorial) both;
+}
+
+@keyframes nawal-drawer-left {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-drawer-left {
+  animation: nawal-drawer-left 0.38s var(--ease-editorial) both;
+}
+
+/* Heritage marquee */
+@keyframes nawal-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-nawal-marquee {
+  animation: nawal-marquee 42s linear infinite;
+}
+
+.animate-nawal-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-ken-burns,
+  .animate-hero-copy,
+  .animate-quote-in,
+  .animate-option-enter,
+  .animate-backdrop-in,
+  .animate-modal-in,
+  .animate-drawer-right,
+  .animate-drawer-left,
+  .animate-nawal-marquee {
+    animation: none;
+  }
+  .nawal-nav-link::after {
+    transition: none;
+  }
+}

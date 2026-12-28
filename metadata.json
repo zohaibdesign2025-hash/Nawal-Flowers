@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Nawal Flowers — Since 1989",
+  "description": "Redesigned editorial homepage for Nawal Flowers, luxury floral, chocolate, home decor, food lounge, gifting, and event design boutique in Manama, Kingdom of Bahrain.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
