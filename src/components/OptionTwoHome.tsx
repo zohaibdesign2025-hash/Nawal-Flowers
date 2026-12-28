@@ -8,6 +8,8 @@ import {
   ShoppingBag,
   X,
 } from 'lucide-react';
+import { FooterAccordion } from './FooterAccordion';
+import { MobileRail } from './MobileRail';
 import { Reveal } from './Reveal';
 import {
   BRAND,
@@ -369,35 +371,47 @@ export function OptionTwoHome({
             </h2>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-4 md:gap-x-7">
-            {FEATURED_FLOWERS.map((item, idx) => (
-              <Reveal key={item.id} variant="up" delay={idx * 70}>
-                <button
-                  type="button"
-                  onClick={() => onSelectItem(item)}
-                  className="group flex w-full cursor-pointer flex-col text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+          <div className="mt-10">
+            <MobileRail
+              label="Artistic Flowers"
+              variant="solid"
+              arrowsVisibilityClass="md:hidden"
+              trackClassName="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:gap-x-7 md:gap-y-9 md:overflow-visible md:pb-0"
+            >
+              {FEATURED_FLOWERS.map((item, idx) => (
+                <Reveal
+                  key={item.id}
+                  variant="up"
+                  delay={idx * 70}
+                  className="w-[72vw] max-w-[272px] shrink-0 snap-start md:w-auto md:max-w-none"
                 >
-                  <div className="aspect-square w-full overflow-hidden bg-[#F4F2F0]">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <span className="mt-3.5 text-[14px] font-normal text-[#4A3D34] transition-colors duration-300 group-hover:text-[#9E8677]">
-                    {item.title}
-                  </span>
-                  <span className="mt-0.5 text-[13px] text-[#595B5A]">
-                    {item.subtitle}
-                  </span>
-                  <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.1em] text-[#838584]">
-                    Hand-Crafted Since 1989
-                  </span>
-                </button>
-              </Reveal>
-            ))}
+                  <button
+                    type="button"
+                    onClick={() => onSelectItem(item)}
+                    className="group flex w-full cursor-pointer flex-col text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+                  >
+                    <div className="aspect-square w-full overflow-hidden bg-[#F4F2F0]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <span className="mt-3.5 text-[14px] font-normal text-[#4A3D34] transition-colors duration-300 group-hover:text-[#9E8677]">
+                      {item.title}
+                    </span>
+                    <span className="mt-0.5 text-[13px] text-[#595B5A]">
+                      {item.subtitle}
+                    </span>
+                    <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.1em] text-[#838584]">
+                      Hand-Crafted Since 1989
+                    </span>
+                  </button>
+                </Reveal>
+              ))}
+            </MobileRail>
           </div>
 
           <Reveal variant="up" delay={120}>
@@ -453,29 +467,41 @@ export function OptionTwoHome({
             </h2>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-4 md:gap-7">
-            {SIGNATURE_FOUR_CATEGORIES.map((cat, idx) => (
-              <Reveal key={cat.id} variant="up" delay={idx * 70}>
-                <button
-                  type="button"
-                  onClick={() => onOpenGallery(cat.id)}
-                  className="group flex w-full cursor-pointer flex-col items-center text-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+          <div className="mt-10">
+            <MobileRail
+              label="Our Collections"
+              variant="solid"
+              arrowsVisibilityClass="md:hidden"
+              trackClassName="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:gap-7 md:overflow-visible md:pb-0"
+            >
+              {SIGNATURE_FOUR_CATEGORIES.map((cat, idx) => (
+                <Reveal
+                  key={cat.id}
+                  variant="up"
+                  delay={idx * 70}
+                  className="w-[72vw] max-w-[272px] shrink-0 snap-start md:w-auto md:max-w-none"
                 >
-                  <div className="aspect-square w-full overflow-hidden bg-[#F4F2F0]">
-                    <img
-                      src={cat.image}
-                      alt={cat.label}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <span className="mt-3.5 text-[14px] font-normal text-[#4A3D34] transition-colors duration-300 group-hover:text-[#9E8677]">
-                    {cat.label}
-                  </span>
-                </button>
-              </Reveal>
-            ))}
+                  <button
+                    type="button"
+                    onClick={() => onOpenGallery(cat.id)}
+                    className="group flex w-full cursor-pointer flex-col items-center text-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+                  >
+                    <div className="aspect-square w-full overflow-hidden bg-[#F4F2F0]">
+                      <img
+                        src={cat.image}
+                        alt={cat.label}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <span className="mt-3.5 text-[14px] font-normal text-[#4A3D34] transition-colors duration-300 group-hover:text-[#9E8677]">
+                      {cat.label}
+                    </span>
+                  </button>
+                </Reveal>
+              ))}
+            </MobileRail>
           </div>
         </section>
 
@@ -518,35 +544,47 @@ export function OptionTwoHome({
             </h2>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-4 md:gap-x-7">
-            {CHOCOLATES_AND_DECOR.map((item, idx) => (
-              <Reveal key={item.id} variant="up" delay={idx * 70}>
-                <button
-                  type="button"
-                  onClick={() => onSelectItem(item)}
-                  className="group flex w-full cursor-pointer flex-col text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+          <div className="mt-10">
+            <MobileRail
+              label="Chocolates and Home Decor"
+              variant="solid"
+              arrowsVisibilityClass="md:hidden"
+              trackClassName="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:gap-x-7 md:gap-y-9 md:overflow-visible md:pb-0"
+            >
+              {CHOCOLATES_AND_DECOR.map((item, idx) => (
+                <Reveal
+                  key={item.id}
+                  variant="up"
+                  delay={idx * 70}
+                  className="w-[72vw] max-w-[272px] shrink-0 snap-start md:w-auto md:max-w-none"
                 >
-                  <div className="aspect-square w-full overflow-hidden bg-[#F4F2F0]">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                    />
-                  </div>
-                  <span className="mt-3.5 text-[14px] font-normal text-[#4A3D34] transition-colors duration-300 group-hover:text-[#9E8677]">
-                    {item.title}
-                  </span>
-                  <span className="mt-0.5 text-[13px] text-[#595B5A]">
-                    {item.categoryLabel}
-                  </span>
-                  <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.1em] text-[#838584]">
-                    Bespoke Presentation
-                  </span>
-                </button>
-              </Reveal>
-            ))}
+                  <button
+                    type="button"
+                    onClick={() => onSelectItem(item)}
+                    className="group flex w-full cursor-pointer flex-col text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+                  >
+                    <div className="aspect-square w-full overflow-hidden bg-[#F4F2F0]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <span className="mt-3.5 text-[14px] font-normal text-[#4A3D34] transition-colors duration-300 group-hover:text-[#9E8677]">
+                      {item.title}
+                    </span>
+                    <span className="mt-0.5 text-[13px] text-[#595B5A]">
+                      {item.categoryLabel}
+                    </span>
+                    <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.1em] text-[#838584]">
+                      Bespoke Presentation
+                    </span>
+                  </button>
+                </Reveal>
+              ))}
+            </MobileRail>
           </div>
 
           <Reveal variant="up" delay={120}>
@@ -723,19 +761,22 @@ export function OptionTwoHome({
 
       {/* 13. Dark Solid Multi-Column Footer — exact mirror of FTD dark footer */}
       <footer className="bg-[#5A4A40] text-white">
-        <div className="mx-auto max-w-[1280px] px-5 pb-24 pt-14 sm:px-8 sm:pb-10">
-          <div className="mb-12 flex justify-center">
+        <div className="mx-auto max-w-[1280px] px-5 pt-12 pb-24 sm:px-8 sm:pt-14 sm:pb-10">
+          <div className="mb-8 flex justify-center md:mb-12">
             <img
               src={BRAND.logo}
               alt="Nawal Flowers Since 1989"
-              className="h-[54px] w-auto object-contain brightness-0 invert"
+              className="h-[50px] w-auto object-contain brightness-0 invert sm:h-[54px]"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-10">
-            <div>
-              <h3 className="text-[12px] font-semibold text-white">Collections</h3>
-              <ul className="mt-4 space-y-2.5 text-[12px] text-white/80">
+          <div className="grid grid-cols-1 gap-0 border-t border-white/15 md:grid-cols-4 md:gap-10 md:border-t-0">
+            <FooterAccordion
+              title="Collections"
+              theme="dark"
+              headingClassName="text-[12.5px] font-semibold md:text-[12px]"
+            >
+              <ul className="space-y-2.5 text-[12.5px] text-white/80 md:mt-4 md:text-[12px]">
                 {(
                   [
                     ['flowers', 'Artistic Flowers'],
@@ -757,11 +798,14 @@ export function OptionTwoHome({
                   </li>
                 ))}
               </ul>
-            </div>
+            </FooterAccordion>
 
-            <div>
-              <h3 className="text-[12px] font-semibold text-white">About</h3>
-              <ul className="mt-4 space-y-2.5 text-[12px] text-white/80">
+            <FooterAccordion
+              title="About"
+              theme="dark"
+              headingClassName="text-[12.5px] font-semibold md:text-[12px]"
+            >
+              <ul className="space-y-2.5 text-[12.5px] text-white/80 md:mt-4 md:text-[12px]">
                 <li>
                   <button
                     type="button"
@@ -799,11 +843,14 @@ export function OptionTwoHome({
                   </button>
                 </li>
               </ul>
-            </div>
+            </FooterAccordion>
 
-            <div className="col-span-2 md:col-span-1">
-              <h3 className="text-[12px] font-semibold text-white">Visit Us</h3>
-              <address className="mt-4 space-y-2 text-[12px] not-italic leading-relaxed text-white/80">
+            <FooterAccordion
+              title="Visit Us"
+              theme="dark"
+              headingClassName="text-[12.5px] font-semibold md:text-[12px]"
+            >
+              <address className="space-y-2 text-[12.5px] not-italic leading-relaxed text-white/80 md:mt-4 md:text-[12px]">
                 <p className="flex gap-2">
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white" />
                   <span>
@@ -824,9 +871,9 @@ export function OptionTwoHome({
                 </p>
                 <p className="pl-5 text-white/70">Fax: {BRAND.contact.fax}</p>
               </address>
-            </div>
+            </FooterAccordion>
 
-            <div className="col-span-2 md:col-span-1">
+            <div className="pt-7 md:pt-0">
               <h3 className="text-[11px] font-semibold uppercase tracking-[0.1em] text-white">
                 Send an Enquiry
               </h3>
@@ -837,7 +884,7 @@ export function OptionTwoHome({
                   onChange={(e) => setFooterEmail(e.target.value)}
                   placeholder="Enter your email"
                   aria-label="Enter your email to send an enquiry"
-                  className="h-10 w-full bg-white px-3 text-[12px] text-[#4A3D34] placeholder:text-[#838584] focus:outline-none"
+                  className="h-10 min-w-0 flex-1 bg-white px-3 text-[12px] text-[#4A3D34] placeholder:text-[#838584] focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -861,7 +908,7 @@ export function OptionTwoHome({
             </div>
           </div>
 
-          <div className="mt-14 border-t border-white/15 pt-6 text-center text-[11px] text-white/75">
+          <div className="mt-10 border-t border-white/15 pt-6 text-center text-[11px] text-white/75 md:mt-14">
             {BRAND.copyright}
           </div>
         </div>

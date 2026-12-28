@@ -7,6 +7,8 @@ import {
   X,
 } from 'lucide-react';
 import { CollectionCarousel } from './components/CollectionCarousel';
+import { FooterAccordion } from './components/FooterAccordion';
+import { MobileRail } from './components/MobileRail';
 import { OptionTwoHome } from './components/OptionTwoHome';
 import { OptionThreeHome } from './components/OptionThreeHome';
 import { OptionFourHome } from './components/OptionFourHome';
@@ -445,7 +447,7 @@ export default function App() {
                 <p className="mt-3 max-w-[440px] text-[14px] font-light leading-relaxed text-white/90 sm:text-[15px]">
                   {currentHero.subtitle}
                 </p>
-                <div className="mt-6 flex items-center gap-4">
+                <div className="mt-6 flex items-center justify-between gap-4">
                   <button
                     type="button"
                     onClick={() => scrollToSection(currentHero.targetSection)}
@@ -453,11 +455,28 @@ export default function App() {
                   >
                     {currentHero.ctaLabel}
                   </button>
+
+                  {/* Inline on mobile so indicator bars never overlap the button */}
+                  <div className="flex items-center gap-2 sm:hidden">
+                    {BRAND.heroSlides.map((s, idx) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setActiveHero(idx)}
+                        aria-label={`Show slide ${idx + 1}`}
+                        className={`h-[3px] cursor-pointer rounded-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          idx === activeHero
+                            ? 'w-7 bg-[#EB8A7C]'
+                            : 'w-4 bg-white/60 hover:bg-white'
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Subtle 2-slide indicator using original #EB8A7C active color */}
-              <div className="absolute right-7 bottom-7 flex items-center gap-2 sm:right-11 sm:bottom-11">
+              {/* Subtle 2-slide indicator using original #EB8A7C active color (tablet/desktop) */}
+              <div className="absolute right-11 bottom-11 hidden items-center gap-2 sm:flex">
                 {BRAND.heroSlides.map((s, idx) => (
                   <button
                     key={s.id}
@@ -511,14 +530,19 @@ export default function App() {
                 </p>
               </div>
 
-              {/* 4 flush edge-to-edge portrait tiles with reference hover-expand accordion behavior */}
-              <div className="grid grid-cols-2 overflow-hidden rounded-[6px] lg:flex lg:h-[430px] xl:h-[460px]">
+              {/* Mobile horizontal scroll rail with arrows; desktop retains 4 flush edge-to-edge hover-expand tiles */}
+              <MobileRail
+                label="collections"
+                variant="solid"
+                arrowsVisibilityClass="lg:hidden"
+                trackClassName="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 lg:h-[430px] lg:gap-0 lg:overflow-hidden lg:rounded-[6px] lg:pb-0 xl:h-[460px]"
+              >
                 {FOUR_PACKAGE_CARDS.map((card) => (
                   <button
                     key={card.id}
                     type="button"
                     onClick={() => openGallery(card.id)}
-                    className="group relative aspect-[3/4] w-full min-w-0 cursor-pointer overflow-hidden bg-[#E5E0DC] text-left transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white lg:aspect-auto lg:h-full lg:w-auto lg:flex-1 lg:hover:flex-[1.75] lg:focus-visible:flex-[1.75]"
+                    className="group relative aspect-[3/4] w-[72vw] max-w-[280px] shrink-0 cursor-pointer snap-start overflow-hidden rounded-[6px] bg-[#E5E0DC] text-left transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white sm:w-[44vw] sm:max-w-[320px] lg:aspect-auto lg:h-full lg:w-auto lg:max-w-none lg:flex-1 lg:shrink lg:rounded-none lg:hover:flex-[1.75] lg:focus-visible:flex-[1.75]"
                   >
                     <img
                       src={card.image}
@@ -533,7 +557,7 @@ export default function App() {
                     </span>
                   </button>
                 ))}
-              </div>
+              </MobileRail>
             </div>
           </Reveal>
         </section>
@@ -739,7 +763,12 @@ export default function App() {
             {MILESTONES.map((m, idx) => {
               const isActive = idx === activeMilestoneIdx;
               return (
-                <Reveal key={m.year} variant="fade" delay={idx * 80}>
+                <Reveal
+                  key={m.year}
+                  variant="fade"
+                  delay={idx * 80}
+                  className={idx === MILESTONES.length - 1 ? 'col-span-2 sm:col-span-1' : ''}
+                >
                   <button
                     type="button"
                     onClick={() => {
@@ -894,14 +923,15 @@ export default function App() {
 
       {/* 13. Multi-Column Editorial Footer on original #EEEEEE surface */}
       <footer className="bg-[#EEEEEE] text-[#595B5A]">
-        <div className="mx-auto max-w-[1440px] px-5 pt-14 pb-24 sm:px-8 sm:pb-10 lg:px-10">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-12">
+        <div className="mx-auto max-w-[1440px] px-5 pt-10 pb-24 sm:px-8 sm:pt-14 sm:pb-10 lg:px-10">
+          <div className="grid grid-cols-1 gap-0 border-t border-[#D8D1CB] md:grid-cols-4 md:gap-x-6 md:gap-y-10 md:border-t-0 lg:grid-cols-12">
             {/* Col 1 */}
-            <div className="lg:col-span-2">
-              <h3 className="font-serif text-[20px] font-normal text-[#4A3D34]">
-                Collections
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-[12px]">
+            <FooterAccordion
+              title="Collections"
+              headingClassName="font-serif text-[20px] font-normal"
+              className="lg:col-span-2"
+            >
+              <ul className="space-y-2.5 text-[12.5px] md:mt-4 md:text-[12px]">
                 <li>
                   <button
                     type="button"
@@ -939,14 +969,15 @@ export default function App() {
                   </button>
                 </li>
               </ul>
-            </div>
+            </FooterAccordion>
 
             {/* Col 2 */}
-            <div className="lg:col-span-2">
-              <h3 className="font-serif text-[20px] font-normal text-[#4A3D34]">
-                Services
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-[12px]">
+            <FooterAccordion
+              title="Services"
+              headingClassName="font-serif text-[20px] font-normal"
+              className="lg:col-span-2"
+            >
+              <ul className="space-y-2.5 text-[12.5px] md:mt-4 md:text-[12px]">
                 <li>
                   <button
                     type="button"
@@ -975,14 +1006,15 @@ export default function App() {
                   </button>
                 </li>
               </ul>
-            </div>
+            </FooterAccordion>
 
             {/* Col 3 */}
-            <div className="lg:col-span-2">
-              <h3 className="font-serif text-[20px] font-normal text-[#4A3D34]">
-                About
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-[12px]">
+            <FooterAccordion
+              title="About"
+              headingClassName="font-serif text-[20px] font-normal"
+              className="lg:col-span-2"
+            >
+              <ul className="space-y-2.5 text-[12.5px] md:mt-4 md:text-[12px]">
                 <li>
                   <button
                     type="button"
@@ -1011,14 +1043,15 @@ export default function App() {
                   </button>
                 </li>
               </ul>
-            </div>
+            </FooterAccordion>
 
             {/* Col 4 — Full original Bahrain address & phones */}
-            <div className="col-span-2 sm:col-span-1 lg:col-span-3">
-              <h3 className="font-serif text-[20px] font-normal text-[#4A3D34]">
-                Contact
-              </h3>
-              <address className="mt-4 space-y-1.5 text-[12px] not-italic leading-relaxed">
+            <FooterAccordion
+              title="Contact"
+              headingClassName="font-serif text-[20px] font-normal"
+              className="lg:col-span-3"
+            >
+              <address className="space-y-1.5 text-[12.5px] not-italic leading-relaxed md:mt-4 md:text-[12px]">
                 <p>
                   {BRAND.contact.poBox}, {BRAND.contact.cityCountry}
                 </p>
@@ -1044,16 +1077,16 @@ export default function App() {
                   </a>
                 </p>
               </address>
-            </div>
+            </FooterAccordion>
 
             {/* Col 5 — Clean arrow enquiry field mirroring reference */}
-            <div className="col-span-2 md:col-span-4 lg:col-span-3">
+            <div className="pt-7 md:col-span-4 md:pt-0 lg:col-span-3">
               <h3 className="font-serif text-[20px] font-normal text-[#4A3D34]">
                 Send an enquiry
               </h3>
               <form
                 onSubmit={handleFooterEmailSubmit}
-                className="mt-4 flex items-center rounded-[4px] border border-[#C9C2BC] bg-transparent px-3.5 transition-colors focus-within:border-[#5A4A40]"
+                className="mt-3.5 flex items-center rounded-[4px] border border-[#C9C2BC] bg-transparent px-3.5 transition-colors focus-within:border-[#5A4A40] md:mt-4"
               >
                 <input
                   type="email"
@@ -1077,7 +1110,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-[#DCD6D1] pt-6 text-[11px] text-[#838584] sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#DCD6D1] pt-6 text-[11px] text-[#838584] sm:flex-row sm:items-center md:mt-14">
             <p>{BRAND.copyright}</p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
               <a href={BRAND.contact.telHref} className="tabular-nums hover:text-[#4A3D34]">

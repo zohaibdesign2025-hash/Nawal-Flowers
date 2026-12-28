@@ -104,8 +104,8 @@ export function CollectionCarousel({
       {/* Main container matching header exact column layout (max-w-[1440px] px-5 sm:px-8 lg:px-10) */}
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <Reveal variant="up">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-            <div className="flex flex-wrap items-baseline gap-6">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 sm:mb-7">
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5 sm:gap-x-6">
               <h2 className="font-serif text-[32px] font-light leading-tight tracking-[-0.01em] text-[#5A4A40] sm:text-[40px] lg:text-[46px]">
                 {title}
               </h2>
@@ -138,12 +138,12 @@ export function CollectionCarousel({
               disabled={!canScrollLeft}
               aria-label={`Scroll ${title} left`}
               style={arrowTop !== null ? { top: `${arrowTop}px` } : undefined}
-              className={`absolute left-0 z-20 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A4A40] sm:flex ${
+              className={`absolute left-2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A4A40] sm:left-0 sm:h-11 sm:w-11 sm:-translate-x-1/2 ${
                 arrowTop === null ? 'top-[40%]' : ''
               } ${
                 canScrollLeft
-                  ? 'cursor-pointer bg-[#5A4A40] shadow-[0_8px_20px_-8px_rgba(74,61,52,0.45)] hover:bg-[#4A3D34] active:scale-95'
-                  : 'cursor-not-allowed bg-[#B8B1AB]/80 shadow-none'
+                  ? 'cursor-pointer bg-[#5A4A40]/95 shadow-[0_8px_20px_-8px_rgba(74,61,52,0.45)] hover:bg-[#4A3D34] active:scale-95'
+                  : 'cursor-not-allowed bg-[#B8B1AB]/55 shadow-none sm:bg-[#B8B1AB]/80'
               }`}
             >
               <SlimArrowIcon direction="left" />
@@ -156,12 +156,12 @@ export function CollectionCarousel({
               disabled={!canScrollRight}
               aria-label={`Scroll ${title} right`}
               style={arrowTop !== null ? { top: `${arrowTop}px` } : undefined}
-              className={`absolute right-3 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A4A40] sm:right-5 sm:flex lg:right-6 ${
+              className={`absolute right-2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5A4A40] sm:right-5 sm:h-11 sm:w-11 lg:right-6 ${
                 arrowTop === null ? 'top-[40%]' : ''
               } ${
                 canScrollRight
-                  ? 'cursor-pointer bg-[#5A4A40] shadow-[0_8px_20px_-8px_rgba(74,61,52,0.45)] hover:bg-[#4A3D34] active:scale-95'
-                  : 'cursor-not-allowed bg-[#B8B1AB]/80 shadow-none'
+                  ? 'cursor-pointer bg-[#5A4A40]/95 shadow-[0_8px_20px_-8px_rgba(74,61,52,0.45)] hover:bg-[#4A3D34] active:scale-95'
+                  : 'cursor-not-allowed bg-[#B8B1AB]/55 shadow-none sm:bg-[#B8B1AB]/80'
               }`}
             >
               <SlimArrowIcon direction="right" />

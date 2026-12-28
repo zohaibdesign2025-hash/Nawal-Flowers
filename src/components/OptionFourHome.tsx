@@ -14,6 +14,8 @@ import {
   ShoppingBag,
   X,
 } from 'lucide-react';
+import { FooterAccordion } from './FooterAccordion';
+import { MobileRail } from './MobileRail';
 import { Reveal } from './Reveal';
 import {
   ALL_ITEMS,
@@ -177,6 +179,8 @@ export function OptionFourHome({
   const [flowerThumb, setFlowerThumb] = useState(32);
 
   const livingRailRef = useRef<HTMLDivElement>(null);
+  const [livingProgress, setLivingProgress] = useState(0);
+  const [livingThumb, setLivingThumb] = useState(34);
   const craftRailRef = useRef<HTMLDivElement>(null);
   const [craftProgress, setCraftProgress] = useState(0);
   const [craftThumb, setCraftThumb] = useState(34);
@@ -204,6 +208,7 @@ export function OptionFourHome({
   useEffect(() => {
     const onResize = () => {
       updateRail(flowerRailRef.current, setFlowerThumb, setFlowerProgress);
+      updateRail(livingRailRef.current, setLivingThumb, setLivingProgress);
       updateRail(craftRailRef.current, setCraftThumb, setCraftProgress);
     };
     onResize();
@@ -588,14 +593,14 @@ export function OptionFourHome({
         <section id="opt4-flowers" className="w-full py-14 sm:py-18 lg:py-20">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
             <Reveal variant="up">
-              <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-4 sm:mb-8">
                 <h2 className="font-clairamor text-[28px] font-normal uppercase leading-tight tracking-[0.04em] text-black sm:text-[36px] lg:text-[42px]">
                   Artistic Flowers
                 </h2>
                 <button
                   type="button"
                   onClick={() => onOpenGallery('flowers')}
-                  className="inline-flex h-[36px] cursor-pointer items-center justify-center whitespace-nowrap rounded-none border border-[#4A3D34] px-6 text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#4A3D34] transition-colors duration-300 hover:bg-[#4A3D34] hover:text-white"
+                  className="hidden h-[36px] cursor-pointer items-center justify-center whitespace-nowrap rounded-none border border-[#4A3D34] px-6 text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#4A3D34] transition-colors duration-300 hover:bg-[#4A3D34] hover:text-white sm:inline-flex"
                 >
                   Explore the Collection
                 </button>
@@ -699,12 +704,12 @@ export function OptionFourHome({
                   }}
                 />
               </div>
-              <div className="flex shrink-0 items-center gap-3 text-[#4A3D34]">
+              <div className="flex shrink-0 items-center gap-2 text-[#4A3D34] sm:gap-3">
                 <button
                   type="button"
                   onClick={() => scrollRail(flowerRailRef.current, -1)}
                   aria-label="Previous flower arrangements"
-                  className="flex h-7 w-7 cursor-pointer items-center justify-center opacity-75 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-0.5 hover:opacity-100"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DDD7D2] bg-white opacity-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#4A3D34] hover:opacity-100 active:scale-95 sm:h-7 sm:w-7 sm:rounded-none sm:border-transparent sm:bg-transparent sm:opacity-75 sm:hover:-translate-x-0.5"
                 >
                   <MinimalArrow direction="left" />
                 </button>
@@ -712,11 +717,21 @@ export function OptionFourHome({
                   type="button"
                   onClick={() => scrollRail(flowerRailRef.current, 1)}
                   aria-label="Next flower arrangements"
-                  className="flex h-7 w-7 cursor-pointer items-center justify-center opacity-75 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-0.5 hover:opacity-100"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DDD7D2] bg-white opacity-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#4A3D34] hover:opacity-100 active:scale-95 sm:h-7 sm:w-7 sm:rounded-none sm:border-transparent sm:bg-transparent sm:opacity-75 sm:hover:translate-x-0.5"
                 >
                   <MinimalArrow direction="right" />
                 </button>
               </div>
+            </div>
+            {/* Mobile-only CTA button positioned below the arrows */}
+            <div className="mt-6 px-5 sm:hidden">
+              <button
+                type="button"
+                onClick={() => onOpenGallery('flowers')}
+                className="inline-flex h-[40px] w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-none border border-[#4A3D34] px-6 text-[10px] font-medium uppercase tracking-[0.14em] text-[#4A3D34] transition-colors duration-300 hover:bg-[#4A3D34] hover:text-white active:scale-[0.99]"
+              >
+                Explore the Collection
+              </button>
             </div>
           </Reveal>
         </section>
@@ -882,7 +897,7 @@ export function OptionFourHome({
                 <button
                   type="button"
                   onClick={() => onOpenContact('Event Management & Design')}
-                  className="inline-flex h-[40px] cursor-pointer items-center justify-center whitespace-nowrap rounded-none bg-[#4A3D34] px-7 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#5A4A40] active:translate-y-0"
+                  className="inline-flex h-[40px] w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-none bg-[#4A3D34] px-7 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#5A4A40] active:translate-y-0 sm:w-auto"
                 >
                   Enquire With Nawal
                 </button>
@@ -960,7 +975,7 @@ export function OptionFourHome({
               <button
                 type="button"
                 onClick={onOpenAbout}
-                className="cursor-pointer border border-[#DDD7D2] bg-white px-5 py-2 text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#4A3D34] transition-colors hover:border-[#4A3D34]"
+                className="w-full cursor-pointer border border-[#DDD7D2] bg-white px-5 py-2.5 text-center text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#4A3D34] transition-colors hover:border-[#4A3D34] sm:w-auto sm:py-2"
               >
                 Read Our Story
               </button>
@@ -1099,7 +1114,7 @@ export function OptionFourHome({
 
           <div className="flex min-w-0 flex-col justify-center overflow-hidden bg-white py-12 lg:col-span-7 lg:py-14">
             <div className="px-5 sm:px-8 lg:px-10">
-              <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <h2 className="font-clairamor text-[28px] font-normal uppercase leading-tight tracking-[0.04em] text-black sm:text-[34px]">
                     Chocolates, Food &amp; Living
@@ -1113,7 +1128,7 @@ export function OptionFourHome({
                     type="button"
                     onClick={() => scrollRail(livingRailRef.current, -1)}
                     aria-label="Previous chocolates and living items"
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center opacity-75 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-0.5 hover:opacity-100"
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-none border border-transparent bg-transparent opacity-75 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-0.5 hover:border-[#4A3D34] hover:opacity-100 active:scale-95"
                   >
                     <MinimalArrow direction="left" />
                   </button>
@@ -1121,7 +1136,7 @@ export function OptionFourHome({
                     type="button"
                     onClick={() => scrollRail(livingRailRef.current, 1)}
                     aria-label="Next chocolates and living items"
-                    className="flex h-8 w-8 cursor-pointer items-center justify-center opacity-75 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-0.5 hover:opacity-100"
+                    className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-none border border-transparent bg-transparent opacity-75 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-0.5 hover:border-[#4A3D34] hover:opacity-100 active:scale-95"
                   >
                     <MinimalArrow direction="right" />
                   </button>
@@ -1133,6 +1148,9 @@ export function OptionFourHome({
             <div className="mt-8 pl-5 sm:pl-8 lg:pl-10">
               <div
                 ref={livingRailRef}
+                onScroll={() =>
+                  updateRail(livingRailRef.current, setLivingThumb, setLivingProgress)
+                }
                 className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-1 sm:gap-5"
               >
                 {LIVING_ITEMS.filter((item) => item.id !== CHOCOLATE_ITEMS[2].id).map((item) => (
@@ -1159,6 +1177,37 @@ export function OptionFourHome({
                     </span>
                   </button>
                 ))}
+              </div>
+            </div>
+
+            {/* Mobile-only progress hairline + navigation arrows positioned below the cards */}
+            <div className="mt-6 flex items-center gap-6 px-5 sm:hidden">
+              <div className="relative h-[1.5px] flex-1 overflow-hidden bg-[#E5E0DC]">
+                <div
+                  className="absolute top-0 left-0 h-full bg-[#4A3D34] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{
+                    width: `${livingThumb}%`,
+                    transform: `translateX(${(livingProgress / Math.max(livingThumb, 1)) * 100}%)`,
+                  }}
+                />
+              </div>
+              <div className="flex shrink-0 items-center gap-2 text-[#4A3D34]">
+                <button
+                  type="button"
+                  onClick={() => scrollRail(livingRailRef.current, -1)}
+                  aria-label="Previous chocolates and living items"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DDD7D2] bg-white opacity-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#4A3D34] hover:opacity-100 active:scale-95"
+                >
+                  <MinimalArrow direction="left" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollRail(livingRailRef.current, 1)}
+                  aria-label="Next chocolates and living items"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#DDD7D2] bg-white opacity-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#4A3D34] hover:opacity-100 active:scale-95"
+                >
+                  <MinimalArrow direction="right" />
+                </button>
               </div>
             </div>
           </div>
@@ -1215,12 +1264,12 @@ export function OptionFourHome({
                   }}
                 />
               </div>
-              <div className="flex shrink-0 items-center gap-3 text-[#4A3D34]">
+              <div className="flex shrink-0 items-center gap-2 text-[#4A3D34] sm:gap-3">
                 <button
                   type="button"
                   onClick={() => scrollRail(craftRailRef.current, -1)}
                   aria-label="Previous craft stories"
-                  className="flex h-7 w-7 cursor-pointer items-center justify-center opacity-75 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-0.5 hover:opacity-100"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#CFC7C0] bg-white opacity-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#4A3D34] hover:opacity-100 active:scale-95 sm:h-7 sm:w-7 sm:rounded-none sm:border-transparent sm:bg-transparent sm:opacity-75 sm:hover:-translate-x-0.5"
                 >
                   <MinimalArrow direction="left" />
                 </button>
@@ -1228,7 +1277,7 @@ export function OptionFourHome({
                   type="button"
                   onClick={() => scrollRail(craftRailRef.current, 1)}
                   aria-label="Next craft stories"
-                  className="flex h-7 w-7 cursor-pointer items-center justify-center opacity-75 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-0.5 hover:opacity-100"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#CFC7C0] bg-white opacity-90 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#4A3D34] hover:opacity-100 active:scale-95 sm:h-7 sm:w-7 sm:rounded-none sm:border-transparent sm:bg-transparent sm:opacity-75 sm:hover:translate-x-0.5"
                 >
                   <MinimalArrow direction="right" />
                 </button>
@@ -1250,25 +1299,38 @@ export function OptionFourHome({
             </Reveal>
           </div>
 
-          <div className="mt-9 grid w-full grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
-            {GALLERY_STRIP_ITEMS.map((item, idx) => (
-              <Reveal key={item.id} variant="fade" delay={idx * 55}>
-                <button
-                  type="button"
-                  onClick={() => onOpenGallery(item.category)}
-                  className="group relative aspect-[4/4.6] w-full cursor-pointer overflow-hidden rounded-none bg-[#F4F2F0]"
+          <div className="mt-9">
+            <MobileRail
+              label="Our Gallery"
+              variant="outline"
+              arrowsVisibilityClass="sm:hidden"
+              arrowsClassName="mt-5 px-5"
+              trackClassName="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 sm:grid sm:grid-cols-3 sm:gap-1.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6"
+            >
+              {GALLERY_STRIP_ITEMS.map((item, idx) => (
+                <Reveal
+                  key={item.id}
+                  variant="fade"
+                  delay={idx * 55}
+                  className="w-[68vw] max-w-[260px] shrink-0 snap-start sm:w-auto sm:max-w-none"
                 >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-[#211A15]/0 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#211A15]/18" />
-                </button>
-              </Reveal>
-            ))}
+                  <button
+                    type="button"
+                    onClick={() => onOpenGallery(item.category)}
+                    className="group relative aspect-[4/4.6] w-full cursor-pointer overflow-hidden rounded-none bg-[#F4F2F0]"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-900 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-[#211A15]/0 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#211A15]/18" />
+                  </button>
+                </Reveal>
+              ))}
+            </MobileRail>
           </div>
 
           <div className="mt-8 text-center">
@@ -1300,10 +1362,10 @@ export function OptionFourHome({
 
       {/* 13. Soft Warm Cream Multi-Column Editorial Footer (exact Clairamor structure) */}
       <footer className="bg-[#F4F2F0] text-[#4A3D34]">
-        <div className="mx-auto max-w-[1440px] px-5 pb-24 pt-14 sm:px-8 sm:pb-12 lg:px-10 lg:pt-16">
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-12">
+        <div className="mx-auto max-w-[1440px] px-5 pb-24 pt-12 sm:px-8 sm:pb-12 lg:px-10 lg:pt-16">
+          <div className="grid grid-cols-1 gap-0 md:grid-cols-3 md:gap-x-8 md:gap-y-10 lg:grid-cols-12">
             {/* Brand Column */}
-            <div className="col-span-2 lg:col-span-3">
+            <div className="border-b border-[#D8D1CB] pb-7 md:col-span-3 md:border-b-0 md:pb-0 lg:col-span-3">
               <img
                 src={BRAND.logo}
                 alt="Nawal Flowers Since 1989"
@@ -1316,11 +1378,12 @@ export function OptionFourHome({
             </div>
 
             {/* Links Column 1 */}
-            <div className="lg:col-span-2">
-              <h3 className="font-sans text-[11.5px] font-semibold tracking-[0.04em] text-[#4A3D34]">
-                Nawal Flowers
-              </h3>
-              <ul className="mt-3.5 space-y-2 text-[12px] text-[#595B5A]">
+            <FooterAccordion
+              title="Nawal Flowers"
+              headingClassName="font-sans text-[12px] font-semibold tracking-[0.04em] md:text-[11.5px]"
+              className="lg:col-span-2"
+            >
+              <ul className="space-y-2.5 text-[12.5px] text-[#595B5A] md:mt-3.5 md:space-y-2 md:text-[12px]">
                 <li>
                   <button
                     type="button"
@@ -1367,14 +1430,15 @@ export function OptionFourHome({
                   </button>
                 </li>
               </ul>
-            </div>
+            </FooterAccordion>
 
             {/* Links Column 2 */}
-            <div className="lg:col-span-2">
-              <h3 className="font-sans text-[11.5px] font-semibold tracking-[0.04em] text-[#4A3D34]">
-                Collections
-              </h3>
-              <ul className="mt-3.5 space-y-2 text-[12px] text-[#595B5A]">
+            <FooterAccordion
+              title="Collections"
+              headingClassName="font-sans text-[12px] font-semibold tracking-[0.04em] md:text-[11.5px]"
+              className="lg:col-span-2"
+            >
+              <ul className="space-y-2.5 text-[12.5px] text-[#595B5A] md:mt-3.5 md:space-y-2 md:text-[12px]">
                 <li>
                   <button
                     type="button"
@@ -1421,14 +1485,15 @@ export function OptionFourHome({
                   </button>
                 </li>
               </ul>
-            </div>
+            </FooterAccordion>
 
             {/* Contact Column */}
-            <div className="col-span-2 sm:col-span-1 lg:col-span-2">
-              <h3 className="font-sans text-[11.5px] font-semibold tracking-[0.04em] text-[#4A3D34]">
-                Visit Us
-              </h3>
-              <ul className="mt-3.5 space-y-2 text-[12px] text-[#595B5A]">
+            <FooterAccordion
+              title="Visit Us"
+              headingClassName="font-sans text-[12px] font-semibold tracking-[0.04em] md:text-[11.5px]"
+              className="lg:col-span-2"
+            >
+              <ul className="space-y-2 text-[12.5px] text-[#595B5A] md:mt-3.5 md:text-[12px]">
                 <li className="flex items-start gap-2">
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9E8677]" />
                   <span>
@@ -1460,10 +1525,10 @@ export function OptionFourHome({
                   </a>
                 </li>
               </ul>
-            </div>
+            </FooterAccordion>
 
             {/* Newsletter / Enquiry Input Column (exact sharp box + arrow button) */}
-            <div className="col-span-2 sm:col-span-1 lg:col-span-3">
+            <div className="pt-7 md:col-span-3 md:pt-0 lg:col-span-3">
               <h3 className="font-clairamor text-[20px] uppercase tracking-[0.06em] text-[#4A3D34]">
                 Stay Inspired.
               </h3>
@@ -1492,7 +1557,7 @@ export function OptionFourHome({
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#DDD7D2] pt-6 text-[10.5px] uppercase tracking-[0.1em] text-[#838584] sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[#DDD7D2] pt-6 text-[10.5px] uppercase tracking-[0.1em] text-[#838584] sm:flex-row sm:items-center md:mt-12">
             <p>{BRAND.copyright}</p>
             <p>{BRAND.contact.cityCountry}</p>
           </div>
