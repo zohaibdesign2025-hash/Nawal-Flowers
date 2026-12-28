@@ -46,10 +46,10 @@ const FEATURED_FLOWERS: ProductItem[] = [
 ];
 
 const COLLECTION_TILES: { id: CategoryId; label: string; image: string }[] = [
-  { id: 'flowers', label: 'artistic flowers', image: '/assets/nawal/flower_15.jpg' },
-  { id: 'chocolates', label: 'exquisite chocolates', image: '/assets/nawal/chocolate_01.jpg' },
-  { id: 'gifts', label: 'gifts & giveaways', image: '/assets/nawal/flower_10.jpg' },
-  { id: 'homedecor', label: 'home decor', image: '/assets/nawal/decor_01.jpg' },
+  { id: 'flowers', label: 'Artistic Flowers', image: '/assets/nawal/flower_15.jpg' },
+  { id: 'chocolates', label: 'Exquisite Chocolates', image: '/assets/nawal/chocolate_01.jpg' },
+  { id: 'gifts', label: 'Gifts & Giveaways', image: '/assets/nawal/flower_10.jpg' },
+  { id: 'homedecor', label: 'Home Decor', image: '/assets/nawal/decor_01.jpg' },
 ];
 
 const FEATURED_CHOCOLATES_DECOR: { item: ProductItem; availability: string }[] = [
@@ -366,7 +366,7 @@ export function OptionThreeHome({
           <div className="relative z-10 mx-auto w-full max-w-[1360px] px-4 py-8 sm:px-6 lg:px-8">
             <div className="animate-hero-copy w-full max-w-[590px] rounded-[10px] bg-[#F4F2F0] px-6 py-8 sm:px-11 sm:py-14 lg:w-[46%] lg:min-w-[460px]">
               <h1 className="font-proflowers text-[30px] font-light italic leading-[1.15] tracking-[-0.015em] text-[#4A3D34] sm:text-[40px]">
-                welcome to nawal flowers
+                Welcome to Nawal Flowers
               </h1>
               <p className="mt-2.5 max-w-[440px] text-[13.5px] font-normal leading-[1.55] text-[#595B5A]">
                 Founded and managed by Nawal Al Sabbagh with a deeply-rooted passion for
@@ -389,7 +389,7 @@ export function OptionThreeHome({
         <section className="mx-auto max-w-[1220px] px-4 py-14 sm:px-6 md:py-16 lg:px-8">
           <Reveal variant="up">
             <h2 className="font-proflowers text-center text-[32px] font-light italic leading-[1.2] tracking-[-0.015em] text-[#4A3D34] sm:text-[38px]">
-              artistic flowers
+              Artistic Flowers
             </h2>
           </Reveal>
 
@@ -457,7 +457,7 @@ export function OptionThreeHome({
             <Reveal variant="up">
               <div className="w-full max-w-[590px] rounded-[10px] bg-[#F4F2F0] px-6 py-8 sm:px-11 sm:py-14 lg:w-[46%] lg:min-w-[460px]">
                 <h2 className="font-proflowers text-[30px] font-light italic leading-[1.15] tracking-[-0.015em] text-[#4A3D34] sm:text-[40px]">
-                  luxury blooms since 1989
+                  Luxury Blooms Since 1989
                 </h2>
                 <p className="mt-2.5 max-w-[440px] text-[13.5px] leading-[1.55] text-[#595B5A]">
                   Each and every flower arrangement is hand-crafted and individually styled
@@ -481,7 +481,7 @@ export function OptionThreeHome({
         <section className="mx-auto max-w-[1220px] px-4 py-14 sm:px-6 md:py-16 lg:px-8">
           <Reveal variant="up">
             <h2 className="font-proflowers text-center text-[32px] font-light italic leading-[1.2] tracking-[-0.015em] text-[#4A3D34] sm:text-[38px]">
-              explore our collections
+              Explore Our Collections
             </h2>
           </Reveal>
 
@@ -528,7 +528,7 @@ export function OptionThreeHome({
           <div className="flex flex-col items-center justify-center px-6 py-12 text-center sm:px-12 lg:px-16">
             <Reveal variant="up">
               <h2 className="font-proflowers text-[34px] font-light italic leading-[1.15] tracking-[-0.015em] text-[#4A3D34] sm:text-[40px]">
-                event management &amp; design
+                Event Management &amp; Design
               </h2>
               <p className="mx-auto mt-2.5 max-w-[420px] text-[13.5px] leading-[1.55] text-[#595B5A]">
                 A holistic approach including all dimensions and all senses for corporate
@@ -551,7 +551,7 @@ export function OptionThreeHome({
         <section className="mx-auto max-w-[1220px] px-4 py-14 sm:px-6 md:py-16 lg:px-8">
           <Reveal variant="up">
             <h2 className="font-proflowers text-center text-[32px] font-light italic leading-[1.2] tracking-[-0.015em] text-[#4A3D34] sm:text-[38px]">
-              chocolates &amp; home decor
+              Chocolates &amp; Home Decor
             </h2>
           </Reveal>
 
@@ -619,7 +619,7 @@ export function OptionThreeHome({
             <Reveal variant="up">
               <div className="w-full max-w-[590px] rounded-[10px] bg-[#F4F2F0] px-6 py-8 sm:px-11 sm:py-14 lg:w-[46%] lg:min-w-[460px]">
                 <h2 className="font-proflowers text-[30px] font-light italic leading-[1.15] tracking-[-0.015em] text-[#4A3D34] sm:text-[40px]">
-                  exquisite chocolates
+                  Exquisite Chocolates
                 </h2>
                 <p className="mt-2.5 max-w-[440px] text-[13.5px] leading-[1.55] text-[#595B5A]">
                   More nuanced chocolate truffles: loved, melted, formed and finished in
@@ -643,7 +643,7 @@ export function OptionThreeHome({
         <section className="mx-auto max-w-[1060px] px-4 py-14 sm:px-6 md:py-16">
           <Reveal variant="up">
             <h2 className="font-proflowers text-center text-[32px] font-light italic leading-[1.2] tracking-[-0.015em] text-[#4A3D34] sm:text-[38px]">
-              our philosophy &amp; craft
+              Our Philosophy &amp; Craft
             </h2>
           </Reveal>
 
@@ -692,7 +692,7 @@ export function OptionThreeHome({
         <section className="mx-auto max-w-[1220px] px-4 pb-16 pt-2 sm:px-6 md:pb-20 lg:px-8">
           <Reveal variant="up">
             <h2 className="font-proflowers text-[30px] font-light italic leading-[1.2] tracking-[-0.015em] text-[#4A3D34] sm:text-[34px]">
-              heritage milestones since 1989
+              Heritage Milestones Since 1989
             </h2>
 
             <div className="mt-2.5 flex flex-wrap items-center gap-x-7 gap-y-2">
